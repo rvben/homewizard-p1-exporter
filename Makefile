@@ -32,7 +32,7 @@ build-release:
 run:
 	@if [ -z "$$HOMEWIZARD_HOST" ]; then \
 		echo "Error: HOMEWIZARD_HOST environment variable is required"; \
-		echo "Usage: HOMEWIZARD_HOST=192.168.1.152 make run"; \
+		echo "Usage: HOMEWIZARD_HOST=192.0.2.152 make run"; \
 		exit 1; \
 	fi
 	cargo run
@@ -134,7 +134,7 @@ docker-push-ghcr:
 docker-run:
 	@if [ -z "$$HOMEWIZARD_HOST" ]; then \
 		echo "Error: HOMEWIZARD_HOST environment variable is required"; \
-		echo "Usage: HOMEWIZARD_HOST=192.168.1.152 make docker-run"; \
+		echo "Usage: HOMEWIZARD_HOST=192.0.2.152 make docker-run"; \
 		exit 1; \
 	fi
 	docker run -d --rm \

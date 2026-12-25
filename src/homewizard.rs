@@ -130,7 +130,7 @@ mod tests {
     #[test]
     fn test_homewizard_client_creation() {
         let client = HomeWizardClient::new(
-            "http://192.168.1.100/api/v1/data".to_string(),
+            "http://192.0.2.100/api/v1/data".to_string(),
             Duration::from_secs(5),
         );
         assert!(client.is_ok());
@@ -139,7 +139,7 @@ mod tests {
     #[test]
     fn test_homewizard_client_creation_with_different_timeout() {
         let client = HomeWizardClient::new(
-            "http://192.168.1.100/api/v1/data".to_string(),
+            "http://192.0.2.100/api/v1/data".to_string(),
             Duration::from_secs(30),
         );
         assert!(client.is_ok());

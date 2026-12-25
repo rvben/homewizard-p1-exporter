@@ -30,12 +30,12 @@ A Rust-based Prometheus exporter for the HomeWizard P1 Meter, providing real-tim
 
 ```bash
 # Using Docker
-docker run -d -p 9898:9898 -e HOMEWIZARD_HOST=192.168.1.100 rvben/homewizard-p1-exporter:latest
+docker run -d -p 9898:9898 -e HOMEWIZARD_HOST=192.0.2.100 rvben/homewizard-p1-exporter:latest
 
 # Or using pre-built binary
 wget https://github.com/rvben/homewizard-p1-exporter/releases/latest/download/homewizard-p1-exporter-$(uname -m)-linux.tar.gz
 tar -xzf homewizard-p1-exporter-*.tar.gz
-HOMEWIZARD_HOST=192.168.1.100 ./homewizard-p1-exporter
+HOMEWIZARD_HOST=192.0.2.100 ./homewizard-p1-exporter
 ```
 
 ## Installation
@@ -47,14 +47,14 @@ HOMEWIZARD_HOST=192.168.1.100 ./homewizard-p1-exporter
 docker run -d \
   --name homewizard-p1-exporter \
   -p 9898:9898 \
-  -e HOMEWIZARD_HOST=192.168.1.100 \
+  -e HOMEWIZARD_HOST=192.0.2.100 \
   rvben/homewizard-p1-exporter:latest
 
 # From GitHub Container Registry
 docker run -d \
   --name homewizard-p1-exporter \
   -p 9898:9898 \
-  -e HOMEWIZARD_HOST=192.168.1.100 \
+  -e HOMEWIZARD_HOST=192.0.2.100 \
   ghcr.io/rvben/homewizard-p1-exporter:latest
 ```
 
@@ -67,14 +67,14 @@ Download the latest release for your platform from the [releases page](https://g
 wget https://github.com/rvben/homewizard-p1-exporter/releases/latest/download/homewizard-p1-exporter-x86_64-linux.tar.gz
 tar -xzf homewizard-p1-exporter-x86_64-linux.tar.gz
 chmod +x homewizard-p1-exporter
-HOMEWIZARD_HOST=192.168.1.100 ./homewizard-p1-exporter
+HOMEWIZARD_HOST=192.0.2.100 ./homewizard-p1-exporter
 ```
 
 ### Using Cargo
 
 ```bash
 cargo install homewizard-p1-exporter
-HOMEWIZARD_HOST=192.168.1.100 homewizard-p1-exporter
+HOMEWIZARD_HOST=192.0.2.100 homewizard-p1-exporter
 ```
 
 ### Building from Source
@@ -88,7 +88,7 @@ cd homewizard-p1-exporter
 cargo build --release
 
 # Run the exporter
-HOMEWIZARD_HOST=192.168.1.100 ./target/release/homewizard-p1-exporter
+HOMEWIZARD_HOST=192.0.2.100 ./target/release/homewizard-p1-exporter
 ```
 
 ## Configuration
@@ -192,13 +192,13 @@ make test
 make check
 
 # Run the exporter locally
-HOMEWIZARD_HOST=192.168.1.100 make run
+HOMEWIZARD_HOST=192.0.2.100 make run
 
 # Build Docker image
 make docker-build
 
 # Run in Docker
-HOMEWIZARD_HOST=192.168.1.100 make docker-run
+HOMEWIZARD_HOST=192.0.2.100 make docker-run
 ```
 
 ## License
