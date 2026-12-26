@@ -1,4 +1,4 @@
-.PHONY: help build build-release run test lint fmt clean docker-build docker-buildx docker-push docker-push-ghcr docker-run release-patch release-minor release-major check gh-secrets coverage msrv
+.PHONY: help build build-release run test lint fmt clean docker-build docker-buildx docker-push docker-push-ghcr docker-run release-patch release-minor release-major check gh-secrets coverage msrv coverage-xml ci-tools
 
 # Minimum supported Rust version, read from Cargo.toml.
 MSRV := $(shell sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
@@ -49,6 +49,14 @@ test:
 # Generate code coverage report
 coverage:
 	cargo tarpaulin --verbose --all-features --workspace --timeout 120 --out html
+
+# Generate the Cobertura coverage report CI uploads to Codecov
+coverage-xml:
+	cargo tarpaulin --verbose --all-features --workspace --timeout 120 --out xml
+
+# Install the pinned coverage tool on a fresh CI runner
+ci-tools:
+	cargo install cargo-tarpaulin --version 0.38.1 --locked
 
 # Run linter
 lint:
