@@ -1,4 +1,7 @@
-.PHONY: help build build-release run test lint fmt clean docker-build docker-buildx docker-push docker-push-ghcr docker-run release-patch release-minor release-major check gh-secrets coverage
+.PHONY: help build build-release run test lint fmt clean docker-build docker-buildx docker-push docker-push-ghcr docker-run release-patch release-minor release-major check gh-secrets coverage msrv
+
+# Minimum supported Rust version, read from Cargo.toml.
+MSRV := $(shell sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
 
 # Default target
 help:
@@ -145,3 +148,7 @@ gh-secrets:
 		gh secret set DOCKER_USERNAME --body "$$DOCKER_USERNAME" && \
 		gh secret set DOCKER_PASSWORD --body "$$DOCKER_PASSWORD"
 	@echo "GitHub Actions secrets have been set successfully!"
+
+# Check that the crate builds with the declared minimum supported Rust version.
+msrv:
+	cargo +$(MSRV) check --locked --all-targets
